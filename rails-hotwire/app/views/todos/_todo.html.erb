@@ -5,6 +5,14 @@
     </div>
 
     <div class="table-cell px-6 py-4 whitespace-no-wrap text-sm leading-5 text-gray-500">
+      <%= todo.priority.titleize %>
+    </div>
+
+    <div class="table-cell px-6 py-4 whitespace-no-wrap text-sm leading-5 text-gray-500">
+      <%= todo.category.titleize %>
+    </div>
+
+    <div class="table-cell px-6 py-4 whitespace-no-wrap text-sm leading-5 text-gray-500">
       <%= button_to "#{todo.completed?}",
                     toggle_completed_todo_path(todo, todo_counter: local_assigns[:todo_counter]),
                     method: :patch,

@@ -9,6 +9,8 @@ class TodosController < ApplicationController
     @title = 'Todos'
     @pagy, @todos = pagy Todo
                     .by_description(params[:description])
+                    .by_priority(params[:priority])
+                    .by_categories(params[:categories])
                     .by_completed(params[:completed])
                     .apply_sort(params)
 
@@ -72,6 +74,8 @@ class TodosController < ApplicationController
         todo: %i[
           description
           completed
+          priority
+          category
         ]
       )
   end

@@ -1,0 +1,23 @@
+high_work:
+  description: Ship quarterly report
+  completed: true
+  priority: high
+  category: work
+
+high_personal:
+  description: Book dentist appointment
+  completed: false
+  priority: high
+  category: personal
+
+low_shopping:
+  description: Buy coffee filters
+  completed: false
+  priority: low
+  category: shopping
+
+medium_other:
+  description: Read Hotwire documentation
+  completed: false
+  priority: medium
+  category: other

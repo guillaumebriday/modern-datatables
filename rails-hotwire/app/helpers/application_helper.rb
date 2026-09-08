@@ -47,7 +47,11 @@ module ApplicationHelper
   end
 
   def permitted_params
-    params.slice(:page, :per_page, :completed).permit!.to_h
+    params.permit(:page, :per_page, :completed, :description, :priority, :sort, categories: []).to_h
+  end
+
+  def filters_active?
+    params[:description].present? || params[:priority].present? || Array(params[:categories]).compact_blank.any?
   end
 
   def timeago(date, format: :long)
