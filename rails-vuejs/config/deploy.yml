@@ -10,7 +10,7 @@ image: guillaumebriday/rails-vuejs
 servers:
   web:
     hosts:
-      - scw-kilimanjaro.guillaumebriday.fr
+      - 51.83.9.67
 
 # Credentials for your image host.
 registry:
@@ -36,7 +36,7 @@ proxy:
 builder:
   arch: amd64
   local: false
-  remote: ssh://root@51.159.152.188
+  remote: ssh://root@51.83.9.67
 
 aliases:
   console: app exec -i --reuse "bin/rails console"
