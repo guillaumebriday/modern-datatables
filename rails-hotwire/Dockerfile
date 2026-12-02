@@ -33,11 +33,12 @@ RUN apt-get update -qq && \
 # Install JavaScript dependencies
 ARG NODE_VERSION=26.14.0
 ENV PATH=/usr/local/node/bin:$PATH
-RUN curl -sL https://github.com/nodenv/node-build/archive/master.tar.gz | tar xz -C /tmp/ && \
-    /tmp/node-build-master/bin/node-build "${NODE_VERSION}" /usr/local/node && \
+RUN ARCH="$(dpkg --print-architecture | sed 's/amd64/x64/')" && \
+    mkdir -p /usr/local/node && \
+    curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${ARCH}.tar.gz" | \
+    tar xz -C /usr/local/node --strip-components=1 && \
     npm install -g corepack && \
-    corepack enable && \
-    rm -rf /tmp/node-build-master
+    corepack enable
 
 # Install application gems
 COPY Gemfile Gemfile.lock ./
