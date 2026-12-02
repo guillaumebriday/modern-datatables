@@ -1,0 +1,24 @@
+# See https://docs.docker.com/engine/reference/builder/#dockerignore-file for more about ignoring files.
+
+/.git/
+/.github/
+/.agents/
+/.idea/
+
+# Environment files and Kamal secrets.
+/.env*
+/.kamal/
+
+# Build output and dependencies, rebuilt inside the image.
+/target/
+/node_modules/
+/.vite/
+/public/build/
+/public/hot
+/bootstrap/ssr/
+
+# Local SQLite databases and logs.
+/storage/*
+
+/.cargo/config.local.toml
+/.yarn/install-state.gz

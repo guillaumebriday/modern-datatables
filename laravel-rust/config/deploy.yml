@@ -1,0 +1,52 @@
+<% require "dotenv"; Dotenv.load(".env") %>
+
+# Name of your application. Used to uniquely configure containers.
+service: laravel-rust
+
+# Name of the container image.
+image: guillaumebriday/laravel-rust
+
+# Deploy to these servers.
+servers:
+  web:
+    hosts:
+      - scw-kilimanjaro.guillaumebriday.fr
+
+# Credentials for your image host.
+registry:
+  username: guillaumebriday
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+# Inject ENV variables into containers (secrets come from .env through .kamal/secrets).
+env:
+  clear:
+    APP_URL: https://laravel-rust.guillaumebriday.fr
+    DB_CONNECTION: sqlite
+    DATABASE_URL: sqlite://storage/app/database.sqlite?mode=rwc
+    SESSION_DRIVER: database
+    CACHE_STORE: database
+    QUEUE_CONNECTION: database
+  secret:
+    - APP_KEY
+
+# Keeps the SQLite database and logs across deploys.
+volumes:
+  - "laravel_rust_storage:/app/storage"
+
+proxy:
+  app_port: 8000
+  ssl: true
+  host: laravel-rust.guillaumebriday.fr
+  healthcheck:
+    path: /up
+
+# Configure builder setup.
+builder:
+  arch: amd64
+  local: false
+  remote: ssh://root@51.159.152.188
+
+aliases:
+  shell: app exec -i --reuse "bash"
+  seed: app exec --reuse "./laravel-rust db:seed --force"
