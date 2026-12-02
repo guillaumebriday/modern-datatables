@@ -43,11 +43,11 @@ class CommentsController < ApplicationController
   private
 
   def set_todo
-    @todo = Todo.find(params[:todo_id])
+    @todo = Todo.find(params.expect(:todo_id))
   end
 
   def set_comment
-    @comment = Comment.find(params[:id])
+    @comment = Comment.find(params.expect(:id))
   end
 
   def comment_params

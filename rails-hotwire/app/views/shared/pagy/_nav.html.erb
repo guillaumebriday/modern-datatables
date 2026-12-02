@@ -1,7 +1,3 @@
-<%
-  link = pagy_anchor(pagy, anchor_string: "data-turbo-action='advance'")
-%>
-
 <% content_for :prev do %>
   <div class="px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm leading-5 font-medium text-gray-500 hover:text-gray-400 focus:z-10 focus:outline-none focus:border-blue-300 focus:shadow-outline-blue active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150">
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
@@ -20,14 +16,14 @@
 
 <nav class="mt-12 py-3 flex items-center justify-between" role="navigation">
   <div class="flex-1 flex justify-between sm:hidden">
-    <% if pagy.prev %>
-      <%== link.(pagy.prev, "Previous", aria_label: 'previous', classes: 'page') %>
+    <% if pagy.previous %>
+      <%= pagy_link(pagy, pagy.previous, "Previous", aria_label: 'previous', classes: 'page') %>
     <% else %>
       <div></div>
     <% end %>
 
     <% if pagy.next %>
-      <%== link.(pagy.next, "Next", aria_label: 'next', classes: 'page') %>
+      <%= pagy_link(pagy, pagy.next, "Next", aria_label: 'next', classes: 'page') %>
     <% else %>
       <div></div>
     <% end %>
@@ -60,27 +56,27 @@
 
     <div>
       <span class="relative z-0 inline-flex shadow-sm">
-        <% if pagy.prev %>
-          <%== link.(pagy.prev, content_for(:prev), aria_label: 'previous') %>
+        <% if pagy.previous %>
+          <%= pagy_link(pagy, pagy.previous, content_for(:prev), aria_label: 'previous') %>
         <% else %>
           <%= content_for(:prev) %>
         <% end %>
 
-        <% pagy.series.each do |item| # series example: [1, :gap, 7, 8, "9", 10, 11, :gap, 36] %>
+        <% pagy_series(pagy).each do |item| # series example: [1, :gap, 7, 8, "9", 10, 11, :gap, 36] %>
           <% case item %>
           <% when Integer # page link %>
-            <%== link.(item, item, classes: 'page--link') %>
+            <%= pagy_link(pagy, item, classes: 'page--link') %>
           <% when String # current page %>
-            <%== link.(item, item, classes: 'page--link active') %>
+            <%= pagy_link(pagy, item, classes: 'page--link active') %>
           <% when :gap # page gap %>
             <span class="page--link">
-              <%== pagy_t('pagy.gap') %>
+              &hellip;
             </span>
           <% end %>
         <% end %>
 
         <% if pagy.next %>
-          <%== link.(pagy.next, content_for(:next), aria_label: 'next') %>
+          <%= pagy_link(pagy, pagy.next, content_for(:next), aria_label: 'next') %>
         <% else %>
           <%= content_for(:next) %>
         <% end %>

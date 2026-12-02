@@ -57,7 +57,7 @@ class TodosController < ApplicationController
   private
 
   def set_todo
-    @todo = Todo.find(params[:id])
+    @todo = Todo.find(params.expect(:id))
   end
 
   def set_counts

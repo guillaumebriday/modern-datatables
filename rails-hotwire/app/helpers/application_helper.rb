@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 module ApplicationHelper
-  include Pagy::Frontend
-
   def sort_link_to(name = nil, sort_name = nil, &block) # rubocop:disable Metrics/PerceivedComplexity,Metrics/CyclomaticComplexity
     if block.present?
       sort_name = name
@@ -13,19 +11,19 @@ module ApplicationHelper
     current_sort = params[:sort][1..] if params[:sort].present? && params[:sort].start_with?('-')
 
     icon = if current_sort != sort_name || current_sort.blank?
-             <<~HTML.html_safe # rubocop:disable Rails/OutputSafety
+             <<~HTML.html_safe
                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="inline ml-2 w-4 h-4">
                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
                </svg>
              HTML
            elsif params[:sort].start_with?('-') && current_sort == sort_name
-             <<~HTML.html_safe # rubocop:disable Rails/OutputSafety
+             <<~HTML.html_safe
                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="inline ml-2 w-4 h-4">
                  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
                </svg>
              HTML
            else
-             <<~HTML.html_safe # rubocop:disable Rails/OutputSafety
+             <<~HTML.html_safe
                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="inline ml-2 w-4 h-4">
                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                </svg>
@@ -44,6 +42,18 @@ module ApplicationHelper
         icon
       ].join.html_safe # rubocop:disable Rails/OutputSafety
     end
+  end
+
+  def pagy_link(pagy, page, text = page, classes: nil, aria_label: nil)
+    link_to text, pagy.page_url(page),
+            class: classes,
+            aria: { label: aria_label },
+            data: { turbo_action: 'advance' }
+  end
+
+  # Pagy 43 keeps #series protected: e.g. [1, :gap, 7, 8, "9", 10, 11, :gap, 36]
+  def pagy_series(pagy)
+    pagy.send(:series)
   end
 
   def permitted_params
@@ -65,7 +75,7 @@ module ApplicationHelper
   end
 
   def loading_tag
-    <<~HTML.html_safe # rubocop:disable Rails/OutputSafety
+    <<~HTML.html_safe
       <div role="status">
         <svg aria-hidden="true" class="w-6 h-6 text-gray-200 animate-spin fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>

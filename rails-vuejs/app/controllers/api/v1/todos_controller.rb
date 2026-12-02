@@ -6,7 +6,10 @@ class Api::V1::TodosController < Api::V1::BaseController
   def index
     pagy, todos = pagy Todo.by_description(params[:description]).order(created_at: :desc)
 
-    render json: TodoSerializer.new(todos, links: pagy_metadata(pagy))
+    links = pagy.data_hash(data_keys: %i[count page limit last in from to previous next])
+                .transform_keys(previous: :prev)
+
+    render json: TodoSerializer.new(todos, links: links)
   end
 
   def show
@@ -19,7 +22,7 @@ class Api::V1::TodosController < Api::V1::BaseController
     if todo.save
       render json: TodoSerializer.new(todo), status: :created
     else
-      render json: { error: todo.errors.full_messages.first }, status: :unprocessable_entity
+      render json: { error: todo.errors.full_messages.first }, status: :unprocessable_content
     end
   end
 
@@ -29,14 +32,14 @@ class Api::V1::TodosController < Api::V1::BaseController
     if @todo.save
       render json: TodoSerializer.new(@todo)
     else
-      render json: { error: @todo.errors.full_messages.first }, status: :unprocessable_entity
+      render json: { error: @todo.errors.full_messages.first }, status: :unprocessable_content
     end
   end
 
   private
 
   def set_todo
-    @todo = Todo.find(params[:id])
+    @todo = Todo.find(params.expect(:id))
   end
 
   def todo_params
