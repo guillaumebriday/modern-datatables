@@ -1,0 +1,8 @@
+#!/bin/sh -e
+
+# Migrate before serving; other commands (`./laravel-rust db:seed`, ...) run as is.
+if [ "$#" -eq 1 ] && [ "$1" = "./laravel-rust" ]; then
+  ./laravel-rust migrate --force
+fi
+
+exec "$@"

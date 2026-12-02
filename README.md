@@ -14,7 +14,9 @@ In this repo, you'll find two apps:
 
 👉 The other with Rails as a backend API and Vue.js as a full static SPA in the frontend.
 
-They have the exact same features and level of responsiveness.
+👉 A third one with [Laravel for Rust](https://laravel.com/rust) and [Inertia](https://inertiajs.com/) (React), in [`laravel-rust`](laravel-rust).
+
+They have the same features and level of responsiveness.
 
 👉 Here is a blog post with some details of how it works under the hood: https://guillaumebriday.fr/hotwire-reactive-search-form-without-javascript
 
