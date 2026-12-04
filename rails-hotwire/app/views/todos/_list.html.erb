@@ -1,4 +1,54 @@
 <%= turbo_frame_tag 'todos_list' do %>
+  <%= form_with url: todos_path,
+                method: :get,
+                class: "pb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end",
+                data: {
+                  controller: 'auto-submit',
+                  turbo_frame: 'todos_list',
+                  turbo_action: 'advance'
+                } do %>
+    <%= hidden_field_tag :completed, params[:completed] if params.key?(:completed) %>
+    <%= hidden_field_tag :sort, params[:sort] if params[:sort].present? %>
+    <%= hidden_field_tag :per_page, params[:per_page] if params[:per_page].present? %>
+
+    <div>
+      <%= label_tag :description, 'Search', class: 'block text-sm font-medium text-gray-700' %>
+
+      <div class="relative mt-1 rounded-md shadow-sm">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+
+        <%= search_field_tag :description,
+                             params[:description],
+                             class: "pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50",
+                             placeholder: "Search...",
+                             data: { action: 'input->auto-submit#save' } %>
+      </div>
+    </div>
+
+    <%= select_filter_component name: :priority,
+                                label: 'Priority',
+                                options: Todo::PRIORITIES.map { |priority| [priority.titleize, priority] },
+                                selected: params[:priority],
+                                prompt: 'All priorities' %>
+
+    <%= select_filter_component name: :categories,
+                                label: 'Categories',
+                                options: Todo::CATEGORIES.map { |category| [category.titleize, category] },
+                                selected: params[:categories],
+                                multiple: true %>
+
+    <% if filters_active? %>
+      <%= link_to 'Clear filters',
+                  todos_path(permitted_params.except('description', 'priority', 'categories', 'page')),
+                  class: 'py-2 text-sm font-medium text-blue-600 hover:text-blue-900',
+                  data: { turbo_action: 'advance' } %>
+    <% end %>
+  <% end %>
+
   <%= render 'todos/tabs' %>
 
   <% if @todos.present? %>
@@ -10,6 +60,14 @@
               <div class="table-row">
                 <div class="table-cell px-6 py-3 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">
                   <%= sort_link_to 'Description', 'description' %>
+                </div>
+
+                <div class="table-cell px-6 py-3 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">
+                  <%= sort_link_to 'Priority', 'priority' %>
+                </div>
+
+                <div class="table-cell px-6 py-3 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">
+                  <%= sort_link_to 'Category', 'category' %>
                 </div>
 
                 <div class="table-cell px-6 py-3 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">

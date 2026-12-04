@@ -3,7 +3,8 @@
 module ComponentsHelper
   UI_HELPERS = {
     tab_component: TabComponent,
-    badge_tag: BadgeComponent
+    badge_tag: BadgeComponent,
+    select_filter_component: SelectFilterComponent
   }.freeze
 
   UI_HELPERS.each do |name, component|

@@ -13,6 +13,30 @@
         <%= f.object.errors.full_messages_for(:description).first %>
       </p>
     </div>
+
+    <div class="sm:col-span-3">
+      <%= f.label :priority, class: "block text-sm font-medium leading-5 text-gray-700" %>
+
+      <div class="mt-1 rounded-md shadow-sm">
+        <%= f.select :priority,
+                     Todo::PRIORITIES.map { |priority| [priority.titleize, priority] },
+                     {},
+                     class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50",
+                     required: true %>
+      </div>
+    </div>
+
+    <div class="sm:col-span-3">
+      <%= f.label :category, class: "block text-sm font-medium leading-5 text-gray-700" %>
+
+      <div class="mt-1 rounded-md shadow-sm">
+        <%= f.select :category,
+                     Todo::CATEGORIES.map { |category| [category.titleize, category] },
+                     {},
+                     class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50",
+                     required: true %>
+      </div>
+    </div>
   </div>
 
   <div class="relative flex items-start mt-6">
